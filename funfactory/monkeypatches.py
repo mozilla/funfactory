@@ -1,5 +1,6 @@
 from django.conf import settings
 
+
 def patch():
     # Import for side-effect: configures logging handlers.
     # pylint: disable-msg=W0611
