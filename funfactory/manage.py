@@ -72,29 +72,6 @@ def setup_environ(manage_file, settings=None):
     current_settings = settings
     validate_settings(settings)
 
-    # If we want to use django settings anywhere, we need to set up the
-    # required environment variables.
-    setup_environ(settings)
-
-    # Import for side-effect: configures logging handlers.
-    # pylint: disable-msg=W0611
-    import log_settings
-    # Monkey-patch django forms to avoid having to use Jinja2's |safe
-    # everywhere.
-    import safe_django_forms
-    safe_django_forms.monkeypatch()
-
-    # Monkey-patch Django's csrf_protect decorator to use session-based CSRF
-    # tokens:
-    if 'session_csrf' in settings.INSTALLED_APPS:
-        import session_csrf
-        session_csrf.monkeypatch()
-
-    # Configure Celery (optional)
-    if 'djcelery' in settings.INSTALLED_APPS:
-        import djcelery
-        djcelery.setup_loader()
-
 
 def validate_settings(settings):
     from django.core.exceptions import ImproperlyConfigured
