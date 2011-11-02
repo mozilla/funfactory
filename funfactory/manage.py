@@ -60,7 +60,7 @@ def setup_environ(manage_file, settings=None):
             sys.path.remove(item)
     sys.path[:0] = new_sys_path
 
-    from django.core.management import execute_manager, setup_environ
+    from django.core.management import execute_manager
     if not settings:
         if os.path.isfile(os.path.join(ROOT, 'settings_local.py')):
             import settings_local as settings
