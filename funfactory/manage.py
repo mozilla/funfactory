@@ -95,6 +95,13 @@ def setup_environ(manage_file, settings=None):
         import djcelery
         djcelery.setup_loader()
 
+    # Monkeypatch our url resolver
+    if ('funfactory.middleware.LocaleURLMiddleware' in
+        settings.MIDDLEWARE_CLASSES):
+        from funfactory.urlresolvers import reverse
+        from django.core import urlresolvers
+        urlresolvers.reverse = reverse
+
 
 def validate_settings(settings):
     from django.core.exceptions import ImproperlyConfigured
