@@ -22,7 +22,6 @@ def setup():
     )
 
 
-
 class FakeLoader(BaseLoader):
     """
     Gets around TemplateNotFound errors by always returning an empty string as
