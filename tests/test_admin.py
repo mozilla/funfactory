@@ -12,10 +12,6 @@ urlpatterns = None
 
 
 def setup():
-    # important that this gets called before admin.site.urls
-    from funfactory.monkeypatches import patch
-    patch()
-
     global urlpatterns
     urlpatterns = patterns('',
         (r'^admin/$', admin.site.urls),
