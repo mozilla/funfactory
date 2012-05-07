@@ -290,8 +290,11 @@ def main():
                                                          options.pkg))
     clone_repo(options.pkg, options.dest, options.repo, options.repo_dest,
                options.branch)
+
     if options.venv:
         venv = options.venv
+    elif os.environ.get('VIRTUAL_ENV'):
+        venv = os.environ['VIRTUAL_ENV']
     else:
         venv = create_virtualenv(options.pkg, options.repo_dest, options.python)
     install_reqs(venv, options.repo_dest)
