@@ -32,7 +32,7 @@ def patch():
         admin.monkeypatch()
 
     if 'compressor' in settings.INSTALLED_APPS:
-        import jingo  # should
+        import jingo
         from compressor.contrib.jinja2ext import CompressorExtension
         jingo.env.add_extension(CompressorExtension)
 

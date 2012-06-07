@@ -189,10 +189,6 @@ TEMPLATE_DIRS = (
 )
 
 # Storage of static files
-#STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.CachedStaticFilesStorage'
-STATIC_URL = '/static/'
-STATIC_ROOT = path('collected', 'static')
-#STATIC_ROOT = path('static')
 COMPRESS_ROOT = STATIC_ROOT
 COMPRESS_CSS_FILTERS = (
     'compressor.filters.css_default.CssAbsoluteFilter',
@@ -208,10 +204,8 @@ COMPRESS_PRECOMPILERS = (
 STATICFILES_FINDERS = (
     'django.contrib.staticfiles.finders.FileSystemFinder',
     'django.contrib.staticfiles.finders.AppDirectoriesFinder',
-    # other finders..
     'compressor.finders.CompressorFinder',
 )
-#COMPRESS_OFFLINE = True
 
 def JINJA_CONFIG():
     import jinja2
