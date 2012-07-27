@@ -328,6 +328,8 @@ def main():
     if verbose:
         log.info('')
         log.info('Aww yeah. Just installed you some Playdoh.')
+        log.info('Read through http://playdoh.readthedocs.org/ for additional')
+        log.info('install steps.')
         log.info('')
         log.info('cd %s' % options.repo_dest)
         if os.environ.get('WORKON_HOME'):
