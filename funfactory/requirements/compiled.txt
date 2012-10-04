@@ -5,4 +5,4 @@ Jinja2==2.5.5
 py-bcrypt==0.2
 
 # used by celery 3.0
-billiard==2.7.3
+billiard==2.7.3.17
