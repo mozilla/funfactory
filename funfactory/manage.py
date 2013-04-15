@@ -58,10 +58,12 @@ def setup_environ(manage_file, settings=None, more_pythonic=False):
     # Local (project) vendor library
     site.addsitedir(path('vendor-local'))
     site.addsitedir(path('vendor-local/lib/python'))
+    site.addsitedir(path('vendor-local/lib64/python'))
 
     # Global (upstream) vendor library
     site.addsitedir(path('vendor'))
     site.addsitedir(path('vendor/lib/python'))
+    site.addsitedir(path('vendor/lib64/python'))
 
     # Move the new items to the front of sys.path. (via virtualenv)
     new_sys_path = []
